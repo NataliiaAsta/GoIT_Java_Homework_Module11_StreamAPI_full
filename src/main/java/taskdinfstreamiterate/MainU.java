@@ -1,0 +1,36 @@
+package taskdinfstreamiterate;
+
+import java.util.stream.Stream;
+
+public class MainU {
+
+    public static Stream<Long> randomStream(long seed, long a, long c, long m) {
+
+        return Stream.iterate(seed,
+                x -> (a * x + c) % m);
+
+    }
+
+    public static void main(String[] args) {
+
+        MainU.randomStream(1, 25214903917L, 11, (1L << 48))
+                .limit(10)
+                .forEach(System.out::println);
+    }
+
+    /*
+     * Завдання 4
+     * Використовуючи Stream.iterate, створіть безкінечний стрім випадкових чисел,
+     * але не використовуючи Math.random().
+     * Реалізуйте свій лінійний конгруентний генератор. Для цього почніть з x[0] = seed,
+     * і далі кожний наступний елемент рахуйте за формулою на зразок
+     * x[n + 1] = 1 (a x[n] + c) % m для коректних значень a, c, та m.
+     * Необхідно імплементувати метод, що приймає на вхід параметри a, c, та m,
+     * і повертає Stream<Long>.
+     * Для тесту використовуйте такі дані:
+     * a = 25214903917
+     * c = 11
+     * m = 2^48 (2в степені48`)
+     */
+
+}
